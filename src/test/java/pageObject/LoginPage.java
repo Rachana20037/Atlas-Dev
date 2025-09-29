@@ -1,9 +1,13 @@
 package pageObject;
 
+import java.time.Duration;
+
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class LoginPage {
 	WebDriver driver; //Instance created
@@ -12,21 +16,25 @@ public class LoginPage {
 		this.driver = driver;
 		PageFactory.initElements(driver, this); // Initializes WebElements
 	}
+	
+	@FindBy(linkText = "Login")
+	WebElement loginBtn;
 
-//    @FindBy(xpath = "//input[@type='username']") //input[@placeholder='Email / Username']  // Replace with your actual XPath
-//    @FindBy(xpath = "//input[@name='username' and @placeholder='Email / Username']")  // Replace with your actual XPath
-	@FindBy(xpath = "//input[@type='username']")
-//    @FindBy(xpath = "//input[@placeholder='Email / Username']") 
+	@FindBy(id  = "username")
 	WebElement usernameInput;
 
-	@FindBy(xpath = "//input[@type='password']")
+	@FindBy(id = "password")
 	WebElement passwordInput;
 
-	@FindBy(xpath = "//button[.='Login']")
-	WebElement loginBtn;
+	@FindBy(xpath = "//button[@type='submit']")
+	WebElement login_submit;
 	
-	@FindBy(xpath = "(//div[.='Account not found.'])[1]")
-	public WebElement ErrorMsg;
+//	@FindBy(xpath = "(//div[.='Account not found.'])[1]")
+//	public WebElement ErrorMsg;
+	
+	public void loginbtn() {
+		loginBtn.click();
+	}
 
 	public void enterUsername(String username) {
 		usernameInput.sendKeys(username);
@@ -37,9 +45,30 @@ public class LoginPage {
 	}
 
 	public void clickLogin() {
-		loginBtn.click();
+		login_submit.click();
 	}
-	public String getErrorMsg() {
-		return ErrorMsg.getText();
-	}
+//	public String getErrorMsg() {
+//		return ErrorMsg.getText();
+//	}
+	
+	// ✅ Reusable Login Method
+    public void doLogin(String username, String password) {
+        loginbtn();
+//        enterUsername(username);
+//        enterPassword(password);
+//        clickLogin();
+        
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        wait.until(ExpectedConditions.visibilityOf(usernameInput));
+        usernameInput.sendKeys(username);
+
+        wait.until(ExpectedConditions.visibilityOf(passwordInput));
+        passwordInput.sendKeys(password);
+
+        wait.until(ExpectedConditions.elementToBeClickable(login_submit));
+        login_submit.click();
+        
+    }
+	
 }
