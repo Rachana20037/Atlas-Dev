@@ -15,10 +15,13 @@ public class Login extends BaseTest {
         LoginPage loginPage = new LoginPage(driver);
         Thread.sleep(5000);
         loginPage.loginbtn();
-        Thread.sleep(5000);
+        
         loginPage.enterUsername(username);
-        Thread.sleep(5000);
+       
         loginPage.enterPassword(password);
+        
+        Thread.sleep(50000);
+        
         loginPage.clickLogin();
 
         Thread.sleep(5000); // better to use explicit wait

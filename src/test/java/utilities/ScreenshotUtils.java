@@ -47,11 +47,8 @@ public class ScreenshotUtils {
 	        FileUtils.copyFile(srcFile, new File(destPath));
 	        System.out.println("📸 Screenshot saved at: " + destPath);
 	    } catch (IOException e) {
-	        e.printStackTrace();
+//	        e.printStackTrace();
+	    	System.out.println("❌ Screenshot failed: " + e.getMessage());
 	    }
-	}
-
-	
-	
-	
+	}	
 }

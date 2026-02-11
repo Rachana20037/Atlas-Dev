@@ -31,8 +31,7 @@ public class ExcelUtilies {
 
 	public static int getRowCount() {
 		int rowCount=0;
-		try {
-			
+		try {	
 			rowCount = sheet.getPhysicalNumberOfRows();
 			System.out.println("NO. of rows: " + rowCount);
 		} catch (Exception e) {
@@ -46,7 +45,6 @@ public class ExcelUtilies {
 	public static int getColCount() {
 		int ColCount =0;
 		try {
-			
 			ColCount = sheet.getRow(0).getLastCellNum();
 			System.out.println("NO. of col: " + ColCount);
 		} catch (Exception e) {
@@ -55,7 +53,6 @@ public class ExcelUtilies {
 			System.out.println(e.getCause());
 		}
 		return ColCount;
-
 	}
 	
 	public static String getCellDataString(int rowNum,int colNum) {
